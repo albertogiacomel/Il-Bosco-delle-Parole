@@ -37,6 +37,8 @@ Il test browser richiede Edge o Chrome già installato. Imposta `BROWSER_BINARY`
 
 La pubblicazione usa Cloudflare Pages con `dist` come unico contenuto pubblico. Il repository è `albertogiacomel/Il-Bosco-delle-Parole`: la CI verifica tipi, build, privacy, kit, unit e gameplay in Chrome; il job `publish` esegue `wrangler pages deploy` solo con la variabile `BOSCO_PUBLISH=true` e il secret `CLOUDFLARE_API_TOKEN`. La verifica pubblica confronta SHA256/contenuto e prova un'interazione reale su schermo mobile; risultato in `public-verification.json`.
 
+Il rilascio verificato passa dal workflow centrale `pages-deploy.yml` del repo AgentPippo (progetto `il-bosco-delle-parole`, verifica dell'hash live).
+
 Il kit condiviso è vendorizzato in `shared/videogames-kit` (manifest con SHA256 verificato da `npm run check:kit`): il build non legge nulla fuori dal repository.
 
 ```mermaid
