@@ -35,7 +35,9 @@ node scripts/package.js
 
 Il test browser richiede Edge o Chrome già installato. Imposta `BROWSER_BINARY` se necessario. Il runner CDP è riutilizzato da `videogames-kit`, senza modificarne il progetto. Screenshot, verifiche e ricevuta SHA256 sono in `artifacts/codex/session-20261023/`.
 
-La pubblicazione usa Cloudflare Pages Direct Upload nell'account esistente, con `dist` come unico contenuto pubblico. Nessun workflow GitHub è stato eseguito. La verifica pubblica confronta SHA256/contenuto e prova un'interazione reale su schermo mobile; risultato in `public-verification.json`.
+La pubblicazione usa Cloudflare Pages con `dist` come unico contenuto pubblico. Il repository è `albertogiacomel/Il-Bosco-delle-Parole`: la CI verifica tipi, build, privacy, kit, unit e gameplay in Chrome; il job `publish` esegue `wrangler pages deploy` solo con la variabile `BOSCO_PUBLISH=true` e il secret `CLOUDFLARE_API_TOKEN`. La verifica pubblica confronta SHA256/contenuto e prova un'interazione reale su schermo mobile; risultato in `public-verification.json`.
+
+Il kit condiviso è vendorizzato in `shared/videogames-kit` (manifest con SHA256 verificato da `npm run check:kit`): il build non legge nulla fuori dal repository.
 
 ```mermaid
 flowchart LR
