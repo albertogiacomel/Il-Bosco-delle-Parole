@@ -1,0 +1,48 @@
+name: Verify Il-Bosco-delle-Parole
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+      - run: npm ci
+      - run: npm run check:types
+      - run: npm run build
+      - run: npm test
+      - run: npm run test:kit
+      - name: Verify gameplay in Chrome
+        run: npm run test:browser
+        env:
+          BROWSER_BINARY: /usr/bin/google-chrome
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: bosco-verification
+          path: |
+            artifacts/*.json
+            artifacts/*.png
+
+  publish:
+    needs: verify
+    if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main' && vars.BOSCO_PUBLISH == 'true'
+    runs-on: ubuntu-latest
+    concurrency:
+      group: bosco-production
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+      - run: npm ci
+      - run: npm run build
+      - name: Publish Pages project
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: '291702df5c8eef8684918f4f92ca4c4d'
+        run: npx --yes wrangler@4.149.0 pages deploy dist --project-name il-bosco-delle-parole --branch main --commit-hash "$GITHUB_SHA"

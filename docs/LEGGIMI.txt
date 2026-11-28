@@ -1,0 +1,22 @@
+IL BOSCO DELLE PAROLE
+
+Estrai i file dell'archivio e apri Gioca.html con doppio clic.
+Non servono installazioni o account.
+
+Per iniziare scegli "Scegli la parola", poi un sentiero:
+H magica, doppie, maiuscole oppure un po' di tutto.
+Ogni turno ha 6 domande. Nessun timer e nessuna penalita.
+
+Per il dettato scegli "Ascolta e scrivi" e scrivi tutta la frase.
+Le maiuscole contano; il punto finale e facoltativo.
+Dopo due tentativi compare la risposta da ricopiare.
+
+Ascolta usa la voce italiana del browser. Se non senti la voce,
+un adulto puo leggere la frase dal riquadro dedicato.
+Alcune voci del sistema richiedono Internet.
+
+Il totale delle stelle si salva nel browser, se consentito.
+La partita in corso non viene salvata. Nessun dato viene inviato
+dal gioco a un server; la voce puo usare servizi del dispositivo.
+
+Consiglio: iniziate con un turno insieme, senza fretta.

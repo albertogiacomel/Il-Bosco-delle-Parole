@@ -1,0 +1,5 @@
+artifacts/**/browser-profile-*/
+node_modules/
+.wrangler/
+
+artifacts/

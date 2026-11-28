@@ -1,0 +1,27 @@
+{
+  "name": "il-bosco-delle-parole",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Gioco di italiano per bambini: H, doppie e maiuscole",
+  "scripts": {
+    "build": "node scripts/site-privacy-check.js && node scripts/game-kit-check.js && npm run typecheck && node scripts/build.js",
+    "typecheck": "tsc -p tsconfig.json",
+    "check:types": "tsc -p tsconfig.json",
+    "check:kit": "node scripts/game-kit-check.js",
+    "check:privacy": "node scripts/site-privacy-check.js",
+    "test": "node --test scripts/core_test.js scripts/connect-dns_test.js",
+    "test:kit": "node --test scripts/game-kit-test.js",
+    "test:browser": "node scripts/browser_test.js"
+  },
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "typescript": "5.9.3"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true
+  }
+}

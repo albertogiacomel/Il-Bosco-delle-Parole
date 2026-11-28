@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#285a47">
+<meta name="description" content="Un piccolo bosco per imparare H, doppie e maiuscole, una parola alla volta.">
+<title>Il bosco delle parole</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🌳%3C/text%3E%3C/svg%3E">
+<style>/* INLINE_CSS */</style>
+</head>
+<body>
+<main lang="it">
+<header class="topbar"><a href="#" id="brand" aria-label="Il bosco delle parole, inizio">🌳 <span>Il bosco delle parole</span></a><span id="stars" class="badge">⭐ 0 parole allenate</span><div class="game-actions"><div id="game-controls"></div><button type="button" id="restart" class="quiet">Nuova partita</button></div></header>
+<section id="home" aria-labelledby="welcome">
+ <div class="hero">
+  <div><p class="eyebrow">PICCOLI PASSI, GRANDI SCOPERTE</p><h1 id="welcome">Le parole<br>fanno <em>crescere!</em></h1><p>Giochiamo con la volpe Lilla.<br>Ogni parola fa nascere un albero.</p><span class="pill">6 piccole sfide · Nessuna fretta</span></div>
+  <div class="illustration" aria-hidden="true">
+   <svg viewBox="0 0 340 310" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="170" cy="150" r="135" fill="#dcebc9"/><circle cx="266" cy="51" r="23" fill="#f5cf76"/>
+    <path d="M25 245 Q170 180 317 245 L317 274 Q160 315 25 274Z" fill="#96ba84"/>
+    <path d="M65 230V113M274 225V132" stroke="#826044" stroke-width="13" stroke-linecap="round"/>
+    <path d="M21 165 L65 66 L110 165Z" fill="#467b59"/><path d="M238 165 L275 81 L311 165Z" fill="#639268"/>
+    <path d="M169 239 Q250 274 268 204 Q249 184 225 200 L208 226" fill="#df813f"/><path d="M246 229 Q268 214 268 204 Q249 184 237 195Z" fill="#fff3df"/>
+    <ellipse cx="166" cy="224" rx="52" ry="49" fill="#df813f"/><ellipse cx="164" cy="235" rx="29" ry="35" fill="#fff3df"/>
+    <path d="M109 154 L103 71 L154 111 L187 110 L235 71 L226 157Z" fill="#df813f"/>
+    <path d="M113 117 L112 89 L137 113M201 112 L225 89 L222 121" fill="#5b4538"/>
+    <path d="M109 147 Q127 110 166 153 Q201 108 227 147 Q215 194 167 206 Q122 191 109 147Z" fill="#fff3df"/>
+    <path d="M135 149 Q142 141 149 149M185 149 Q192 141 199 149" fill="none" stroke="#344b3d" stroke-width="5" stroke-linecap="round"/>
+    <path d="M157 174 Q166 163 176 174 L167 183Z" fill="#344b3d"/><path d="M160 189 Q168 195 177 187" fill="none" stroke="#344b3d" stroke-width="3" stroke-linecap="round"/>
+    <ellipse cx="127" cy="166" rx="9" ry="5" fill="#efb095"/><ellipse cx="207" cy="166" rx="9" ry="5" fill="#efb095"/>
+    <path d="M126 265H147M181 265H202" stroke="#5b4538" stroke-width="12" stroke-linecap="round"/>
+    <path d="M43 252V235M39 239L43 242L50 234M291 257V240M286 243L291 247L298 240" stroke="#386546" stroke-width="3" fill="none"/>
+    <g fill="#fff6cf"><path d="M37 75l3 7 8 2-8 3-3 7-3-7-7-3 7-2Z"/><path d="M298 186l3 7 8 2-8 3-3 7-3-7-7-3 7-2Z"/></g>
+   </svg>
+  </div>
+ </div>
+ <div class="card">
+  <div class="section-heading"><div><p class="eyebrow">LA TUA AVVENTURA</p><h2>Scegli un sentiero</h2></div><span aria-hidden="true">🌿</span></div>
+  <label for="mode">Come vuoi giocare?</label>
+  <select id="mode"><option value="choice">🌱 Scegli la parola · Per iniziare</option><option value="write">✏️ Ascolta e scrivi · Piccolo dettato</option></select>
+  <div class="grid paths">
+   <button data-category="h"><span class="tile-icon lavender" aria-hidden="true">h</span><span>La H magica<small>Ho oppure o?</small></span><span aria-hidden="true">↗</span></button>
+   <button data-category="d"><span class="tile-icon peach" aria-hidden="true">ll</span><span>Le doppie<small>Due lettere vicine</small></span><span aria-hidden="true">↗</span></button>
+   <button data-category="m"><span class="tile-icon yellow" aria-hidden="true">Aa</span><span>Le maiuscole<small>Le lettere grandi</small></span><span aria-hidden="true">↗</span></button>
+   <button data-category="mix"><span class="tile-icon mint" aria-hidden="true">✦</span><span>Un po’ di tutto<small>Esplora tutto il bosco</small></span><span aria-hidden="true">↗</span></button>
+  </div>
+ </div>
+ <details class="adult"><summary>Per chi accompagna il bambino</summary><p>Inizia scegliendo tra due parole. Quando è facile, passa al dettato della frase intera. Bastano pochi minuti: leggete insieme gli aiuti e festeggiate l’impegno.</p><p>Nel dettato, premi Ascolta. Se la voce non funziona, un adulto può leggere la frase aprendo il riquadro dedicato. La frase va scritta con le maiuscole corrette; il punto finale è facoltativo.</p><p>Le stelle contano le attività completate, anche con un aiuto. Tornando ai sentieri inizi un nuovo turno. Si salva il totale delle stelle, non una partita in corso.</p><p>Nessun account, pubblicità o raccolta di dati. La voce del browser può dipendere da un servizio del dispositivo.</p></details>
+</section>
+<section id="play" class="card game" hidden aria-labelledby="step">
+ <div class="section-heading"><h2 id="step"></h2><span class="pill">Una parola alla volta</span></div>
+ <progress id="progress" max="6" value="0" aria-label="Sfide completate"></progress>
+ <div id="garden" role="img" aria-label="0 alberi cresciuti su 6">🌱 🌱 🌱 🌱 🌱 🌱</div>
+ <div id="picture" class="emoji" aria-hidden="true"></div>
+ <p id="sentence"></p>
+ <div class="actions"><button id="listen" class="primary">🔊 Ascolta</button><button id="help">💡 Un aiutino</button></div>
+ <p id="audioNote" class="small"></p>
+ <div id="choices" class="grid"></div>
+ <form id="form" hidden><label for="answer">Scrivi tutta la frase</label><input id="answer" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" aria-describedby="feedback"><button class="primary wide">Controlla 🌿</button></form>
+ <details id="reader" hidden><summary>Per l’adulto: frase da leggere</summary><p id="readText"></p></details>
+ <p id="feedback" role="status" aria-live="polite"></p>
+ <button id="next" class="primary wide" hidden>Avanti →</button>
+ <button id="back" class="quiet wide">← Torna ai sentieri</button>
+</section>
+<section id="finish" class="card celebration" hidden aria-labelledby="finishTitle">
+ <p class="emoji" aria-hidden="true">🌳 ⭐ 🦊</p><p class="eyebrow">UN PICCOLO GRANDE TRAGUARDO</p><h2 id="finishTitle">Il tuo bosco è cresciuto!</h2><p>Hai allenato 6 frasi.<br>Bravo per il tuo impegno!</p><p id="result"></p><button id="again" class="primary wide">Scegli un altro sentiero →</button>
+</section>
+<footer class="game-note"><p id="storage"></p><p>Fatto per imparare con calma e un sorriso. 🌱 Gli esercizi restano in italiano.</p></footer>
+<noscript><p>Per giocare, abilita JavaScript nel browser.</p></noscript>
+</main>
+<script id="bosco-runtime" type="module">// INLINE_JS</script>
+<script defer src="./site-privacy/runtime.js" data-site-profile="game"></script>
+</body></html>
